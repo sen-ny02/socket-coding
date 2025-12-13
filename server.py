@@ -16,7 +16,7 @@ server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDR)  # bound the socket to the address, anything that goes through that address will be handled by this socket
 
 def handle_client(conn, addr):
-    print("[NEW CONNECTION] {addr} connected.")
+    print(f"[NEW CONNECTION] {addr} connected.")
 
     connected = True
     while connected:
