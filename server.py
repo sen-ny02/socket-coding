@@ -4,19 +4,20 @@ import threading
 HEADER = 64
 PORT = 8000
 SERVER = "192.168.0.167"  # ipv4 address of my computer
-print(str(SERVER))  # outputs 192.168.0.167
+print(str(SERVER), flush=True)  # outputs 192.168.0.167
 ADDR = (SERVER, PORT)
 FORMAT = 'utf-8'
 DISCONNECT_MESSAGE = "!DISCONNECT"
 
 LOOPBACK = socket.gethostbyname(socket.gethostname())
-print(LOOPBACK)  # outputs 127.0.0.1
+print(LOOPBACK, flush=True)  # outputs 127.0.0.1
 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDR)  # bound the socket to the address, anything that goes through that address will be handled by this socket
 
 def handle_client(conn, addr):
-    print(f"[NEW CONNECTION] {addr} connected.")
+    # Ensure the connection message is flushed immediately to avoid interleaving
+    print(f"[NEW CONNECTION] {addr} connected.", flush=True)
 
     connected = True
     while connected:
@@ -32,13 +33,14 @@ def handle_client(conn, addr):
 
 def start():
     server.listen()
-    print(f"[LISTENING] server is listening on {SERVER}")
+    print(f"[LISTENING] server is listening on {SERVER}", flush=True)
     while True:
         conn, addr = server.accept()
         thread = threading.Thread(target=handle_client, args=(conn, addr))
         thread.start()
-        print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}")
+        # Removed leading newline to avoid moving cursor unexpectedly and added flush
+        print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}", flush=True)
 
-print("[STARTING] server is starting...")
+print("[STARTING] server is starting...", flush=True)
 start()
 
