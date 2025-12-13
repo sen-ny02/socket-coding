@@ -8,9 +8,7 @@ SERVER = "192.168.0.167"
 ADDR = (SERVER, PORT)
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-# Pass the (host, port) tuple directly. Using (ADDR) would create a single-element tuple
-# and is incorrect for socket.connect.
-client.connect(ADDR)
+client.connect((ADDR)) 
 
 def send(msg):
     message = msg.encode(FORMAT) #encodes string into a byte-object
