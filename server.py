@@ -16,7 +16,9 @@ def handle_client(conn, addr):
     pass
 
 def start():
-    pass
+    server.listen()
+    while True:
+        conn, addr = server.accept() 
 
 print("[STARTING] server is starting...")
 start()
