@@ -1,0 +1,12 @@
+learnt what the threading library does:
+    basically just makes it so that we can put things in seperate threads, such that when something in a thread is not specifically doing something (like time.sleep(1)), it will move onto the next thread
+
+check if a port is free by running this code in terminal:
+lsof -i :8000 <- replace with port number
+
+use following command to find ipv4 address:
+ipconfig getifaddr en0
+
+server = socket.socket(socket.family, socket.SOCK_STREAM )
+socket.family shows which kind of address we wil be accepting. generally socket.AF_INET
+socket.SOCK_STREAM - streaing data through socket. just memorise
