@@ -17,9 +17,9 @@ def send(msg):
     send_length += b' ' * (HEADER - len(send_length)) #pad the length to be HEADER size
     client.send(send_length) #send the length of the message first
     client.send(message) #send the actual message
+    client.recv(2048)  # wait for server response
 
 send("Hello world")
-send("Hello everyone")
-send("Hello Tim")
+input("Press Enter to continue...")
 
 send(DISCONNECT_MESSAGE)
