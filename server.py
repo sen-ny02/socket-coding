@@ -23,7 +23,7 @@ def handle_client(conn, addr):
         msg_length = conn.recv(HEADER).decode(FORMAT)  # how many bytes of data to receive at once
         if msg_length:
             msg_length = int(msg_length)
-            msg = conn.recev(msg_length).decode(FORMAT)
+            msg = conn.recv(msg_length).decode(FORMAT)
             if msg == DISCONNECT_MESSAGE:
                 connected = False
             
