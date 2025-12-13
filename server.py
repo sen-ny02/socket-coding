@@ -6,6 +6,7 @@ PORT = 8000
 SERVER = "192.168.0.167"  # ipv4 address of my computer
 print(str(SERVER))  # outputs 192.168.0.167
 ADDR = (SERVER, PORT)
+FORMAT = 'utf-8'
 
 LOOPBACK = socket.gethostbyname(socket.gethostname())
 print(LOOPBACK)  # outputs 127.0.0.1
@@ -18,7 +19,10 @@ def handle_client(conn, addr):
 
     connected = True
     while connected:
-        msg_length = conn.recv(HEADER)  # how many bytes of data to receive at once
+        msg_length = conn.recv(HEADER).decode(FORMAT)  # how many bytes of data to receive at once
+        msg_length = int(msg_length)
+        msg = conn.recev(msg_length).decode(FORMAT)
+        print(f"[{addr}] {msg}")
 
 def start():
     server.listen()
