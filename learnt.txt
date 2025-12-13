@@ -16,3 +16,4 @@ difference between:
 2) SERVER = "192.168.0.167" 
 
 1. gives the loopback, meaning that ADDR(LOOPBACK, CLIENT) will only bind to the loopback, meaning clients on other devices won't be able to connect
+2. uses the actual ipv4 address
