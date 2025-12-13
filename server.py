@@ -16,18 +16,30 @@ server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(ADDR)  # bound the socket to the address, anything that goes through that address will be handled by this socket
 
 def handle_client(conn, addr):
-    print("[NEW CONNECTION] {addr} connected.")
+    # Fixed: use an f-string so addr is interpolated correctly
+    print(f"[NEW CONNECTION] {addr} connected.")
 
     connected = True
     while connected:
-        msg_length = conn.recv(HEADER).decode(FORMAT)  # how many bytes of data to receive at once
-        if msg_length:
-            msg_length = int(msg_length)
-            msg = conn.recev(msg_length).decode(FORMAT)
+        # Protocol: first receive a fixed-size header containing the length (as text),
+        # then receive the actual message of that length.
+        # We decode the header and try to parse the integer length.
+        msg_length_raw = conn.recv(HEADER).decode(FORMAT)
+        if msg_length_raw:
+            try:
+                msg_length = int(msg_length_raw)
+            except ValueError:
+                # If parsing fails, print and break — client didn't follow the protocol
+                print(f"[ERROR] invalid message length from {addr}: {msg_length_raw!r}")
+                break
+
+            # Fixed typo: `recev` -> `recv`. Receive the message body of length `msg_length`.
+            msg = conn.recv(msg_length).decode(FORMAT)
             if msg == DISCONNECT_MESSAGE:
                 connected = False
-            
+
             print(f"[{addr}] {msg}")
+
     conn.close()
 
 def start():
