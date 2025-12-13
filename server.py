@@ -1,28 +1,29 @@
 import socket
 import threading
 
-HEADER = 64 
-PORT =  8000
-SERVER = "192.168.0.167" #ipv4 address of my computer
-print(str(SERVER)) #outputs 192.168.0.167
+HEADER = 64
+PORT = 8000
+SERVER = "192.168.0.167"  # ipv4 address of my computer
+print(str(SERVER))  # outputs 192.168.0.167
 ADDR = (SERVER, PORT)
 
 LOOPBACK = socket.gethostbyname(socket.gethostname())
-print(LOOPBACK) #outputs 127.0.0.1
+print(LOOPBACK)  # outputs 127.0.0.1
 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server.bind(ADDR) #bound the socket to the address, anything that goes through that address will be handled by this socket
+server.bind(ADDR)  # bound the socket to the address, anything that goes through that address will be handled by this socket
 
 def handle_client(conn, addr):
     print("[NEW CONNECTION] {addr} connected.")
 
     connected = True
     while connected:
-        msg = conn.recv() #how many bytes of data to receive at once
+        msg_length = conn.recv(HEADER)  # how many bytes of data to receive at once
+
 def start():
     server.listen()
     while True:
-        conn, addr = server.accept() 
+        conn, addr = server.accept()
         thread = threading.Thread(target=handle_client, args=(conn, addr))
         thread.start()
         print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}")
