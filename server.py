@@ -19,6 +19,8 @@ def start():
     server.listen()
     while True:
         conn, addr = server.accept() 
+        thread = threading.Thread(target=handle_client, args=(conn, addr))
 
 print("[STARTING] server is starting...")
 start()
+
