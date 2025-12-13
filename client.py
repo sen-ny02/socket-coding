@@ -9,3 +9,13 @@ ADDR = (SERVER, PORT)
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client.connect((ADDR)) 
+
+def send(msg):
+    message = msg.encode(FORMAT) #encodes string into a byte-object
+    msg_length = len(message)
+    send_length = str(msg_length).encode(FORMAT) #encode length of message
+    send_length += b' ' * (HEADER - len(send_length)) #pad the length to be HEADER size
+    client.send(send_length) #send the length of the message first
+    client.send(message) #send the actual message
+
+send("Hello world")
