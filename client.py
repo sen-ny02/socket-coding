@@ -19,4 +19,7 @@ def send(msg):
     client.send(message) #send the actual message
 
 send("Hello world")
+send("Hello everyone")
+send("Hello Tim")
+
 send(DISCONNECT_MESSAGE)
