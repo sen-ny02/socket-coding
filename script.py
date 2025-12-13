@@ -1,0 +1,1 @@
+print("ts too complicated for me rn, i will come back stronger and better when i have gotten better at the fundamentals")
